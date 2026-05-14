@@ -1,0 +1,71 @@
+<div class="page">
+
+    <h1 class="title">מערכת דירוג פיננסית</h1>
+    <h2 class="subtitle">ניתוח מהירות תשלום חוב</h2>
+
+    <div *ngIf="!loading && !downloadUrl && !errorMessage" class="upload-box" (click)="fileInput.click()"
+        (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+        <div class="upload-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+        </div>
+
+        <p class="upload-text">גרור לכאן קובץ CSV או לחץ לבחירה</p>
+        <input #fileInput type="file" accept=".csv" (change)="onFileSelected($event)" />
+    </div>
+
+    <div *ngIf="loading" class="processing">
+        <div class="spinner">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="2" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+            </svg>
+        </div>
+        <p>מעבד את הנתונים…</p>
+    </div>
+
+    <div *ngIf="downloadUrl" class="success">
+        <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </div>
+        <p>הקובץ מוכן!</p>
+        <a [href]="downloadUrl" class="download-btn">הורד קובץ דירוג</a>
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+        <div class="error-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        </div>
+        <p class="error-text">{{ errorMessage }}</p>
+        <button class="retry-btn" (click)="errorMessage = null">נסה שוב</button>
+    </div>
+
+    <!-- Debug info -->
+    <div
+        style="position: fixed; bottom: 10px; left: 10px; background: black; color: lime; padding: 10px; font-size: 12px; z-index: 9999; font-family: monospace;">
+        <div>Loading: {{ loading }}</div>
+        <div>DownloadUrl: {{ downloadUrl }}</div>
+        <div>ErrorMessage: {{ errorMessage }}</div>
+    </div>
+
+</div>

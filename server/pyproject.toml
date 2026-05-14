@@ -1,0 +1,13 @@
+[project]
+name = "akaton-2026-v1"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3>=1.42.96",
+    "boto3-stubs==1.42.96",
+    "fastapi>=0.136.1",
+    "pandas>=2.3.3",
+    "python-multipart>=0.0.26",
+    "uvicorn>=0.46.0",
+]
